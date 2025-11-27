@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anniversary ke-5 tahun </title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: #333;
+            animation: bgmove 12s ease infinite;
+            background-size: 200% 200%;
+        }
+        .card {
+            background: #ffffffdd;
+            padding: 30px;
+            max-width: 600px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            backdrop-filter: blur(5px);
+            text-align: center;
+            animation: fadeIn 1.2s ease;
+        }
+        h1 {
+            margin-bottom: 10px;
+            font-size: 28px;
+            color: #d94f70;
+        }
+        p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        .heart {
+            font-size: 30px;
+            margin-top: 10px;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .heart-item {
+            position: absolute;
+            color: #ff5e78;
+            font-size: 20px;
+            animation: floatUp 6s linear infinite;
+            opacity: 0.7;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
+            20% { opacity: 1; }
+            100% { transform: translateY(-10vh) scale(1.4); opacity: 0; }
+        }
+        @keyframes bgmove {
+            0% { background-position: 0% 0%; }
+            50% { background-position: 100% 100%; }
+            100% { background-position: 0% 0%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <img src="aniv.jpg" alt="Foto Kita" style="width:100%; border-radius:15px; margin-bottom:20px; box-shadow:0 4px 15px rgba(0,0,0,0.2);" />
+        <h1>Selamat Anniversary ke-5, Sayangku</h1>
+        <p>jujur aku masih sering nggak nyangka bisa melewati waktu selama ini, lima tahun penuh cerita, dengan wanita sebaik kamu.</p>
+        <p>Terima kasih sudah mau menemani, menjadi rumah, dan selalu mendukung aku sampai sejauh ini.</p>
+        <p>Aku tahu, aku belum sempurna. Maafin aku ya, kalau selama ini aku banyak salah, sering kurang peka, dan kadang susah banget ngertiin kamu. aku janji akan berusaha jadi pasangan yang lebih baik lagi untukmu.</p>
+        <p>Semoga hubungan kita ini bukan hanya berhenti di angka lima, tapi terus berlanjut hingga pelaminan, sampai kita menua bersama, dan sampai akhir hayat kita.</p>
+        <p><strong>Aku sayang kamu. ❤</strong></p>
+        <div class="heart">❤</div>
+    </div>
+
+    <div class="floating-hearts">
+        <div class="heart-item" style="left:10%; animation-delay:0s">❤</div>
+        <div class="heart-item" style="left:30%; animation-delay:1s">❤</div>
+        <div class="heart-item" style="left:50%; animation-delay:2s">❤</div>
+        <div class="heart-item" style="left:70%; animation-delay:1.5s">❤</div>
+        <div class="heart-item" style="left:90%; animation-delay:0.5s">❤</div>
+    </div>
+
+    <!-- Musik autoplay (tanpa tombol) -->
+    <audio id="music" autoplay loop hidden muted>
+        <source src="aniv.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Script untuk otomatis UNMUTE setelah halaman disentuh -->
+    <script>
+        const audio = document.getElementById("music");
+
+        // Chrome & Android biasanya butuh interaksi dulu baru bisa unmute
+        document.addEventListener("click", function () {
+            audio.muted = false;
+            audio.play();
+        }, { once: true });
+
+        document.addEventListener("touchstart", function () {
+            audio.muted = false;
+            audio.play();
+        }, { once: true });
+    </script>
+
+</body>
+</html>
